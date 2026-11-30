@@ -217,10 +217,10 @@ Two examples in @tbl-layout and @fig-layout below are borrowed and slightly modi
 
 ```{r}
 #| label: tbl-layout
-#| tbl-cap: "Two tables side-by-side"
+#| tbl-cap: "Percent Changes in the United States Population for Depressive Episodes, Overall Reported Mental Illness, and Substance Use Disorders, Before, During, and After the COVID-19 Pandemic"
 #| tbl-subcap: 
-#|   - "First three rows of cars dataset"
-#|   - "First three rows of pressure dataset"
+#|   - "First Three Graphs Illustrating Percent Changes"
+#|   - "Table Averages for Percentage Change Per Condition and State"
 #| layout-ncol: 2
 
 
