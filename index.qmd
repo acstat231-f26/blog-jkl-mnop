@@ -224,6 +224,11 @@ Two examples in @tbl-layout and @fig-layout below are borrowed and slightly modi
 #| layout-ncol: 2
 
 
+
+sud_import <- readRDS(file = "data/sud.rds")
+dep_ep_import <- readRDS(file = "data/dep_ep.rds")
+m_illness_import <- readRDS(file = "data/m_illness.rds")
+
 dep_states <- dep_ep_import %>%
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
 
@@ -290,48 +295,15 @@ diff_table <- all_data %>%
   mutate(across(where(is.numeric), ~ round(.x, 2)))
 
 
-View(diff_table)
-
 knitr::kable(diff_table)
 #might be able to search in html format for kable 
 #might not pop out on html as formal list, could be "searchable" 
 
-
-
-
 ```
 
 
-```{r}
-#| label: fig-layout
-#| fig-cap: "Three figures in a complex layout"
-#| fig-subcap: 
-#|   - "cars"
-#|   - "pressure"
-#|   - "mtcars"
-#| layout: [[4, -1, 4], [1]] 
-
-ggplot(cars, aes(speed, dist)) +
-  geom_point()
-
-ggplot(pressure, aes(temperature, pressure)) +
-  geom_point()
-
-ggplot(mtcars, aes(hp, mpg)) +
-  geom_point()
-```
 
 ```{r}
-dep_ep_import <- readRDS("data/dep_ep.rds")
-m_illness_import <- readRDS("data/m_illness.rds")
-sud_import <- readRDS("data/sud.rds")
 
-dep_ep_import <- dep_ep_import |>
-  filter(state == "Total U.S.")
-
-dep_ep_import$year_interval <- factor(dep_ep_import$year_interval, levels = c("precovid", "covid", "postcovid"))
-
-ggplot(dep_ep_import, aes(x = year_interval, y = percent_change)) +
-  geom_point()
 ```
 
