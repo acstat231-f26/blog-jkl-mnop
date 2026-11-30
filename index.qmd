@@ -289,9 +289,13 @@ diff_table <- all_data %>%
   mutate(mean_diff = rowMeans(across(c(precovid, covid, postcovid)), na.rm = TRUE)) %>%
   mutate(across(where(is.numeric), ~ round(.x, 2)))
 
+
 View(diff_table)
 
 knitr::kable(diff_table)
+#might be able to search in html format for kable 
+#might not pop out on html as formal list, could be "searchable" 
+
 
 
 
