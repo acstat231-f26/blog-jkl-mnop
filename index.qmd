@@ -38,12 +38,24 @@ The COVID-19 pandemic disrupted daily life across the world, and one factor that
 
 - How do the changes compare for U.S. adults ages 18–25 to those of adults ages 26 and older?
 
-We considered three different time periods for the same three mental health measures across two age groups of adults in all states. We calculated changes in major depressive episodes, overall mental illness, and substance use disorder for our two age groups during each time period and mapped changes within those periods to identify patterns. 
+We considered three different time periods for the same three mental health measures across two age groups of adults in all states. We calculated changes in major depressive episodes, any  mental illness, and substance use disorder for our two age groups during each time period and mapped changes within those periods to identify patterns. 
 
 Mental health is often an overlooked part of public health. It can have serious implications on people’s quality of life, and we wanted to explore how things shifted before, during, and after the pandemic. We hoped that our results would give us more insight into specific ways mental health could be impacted by a pandemic and which states/regions are more vulnerable.
 
 
 # Data and Approach
+
+We downloaded twelve publicly available CSV files from [SAMHSA](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/state-releases). The files are state-level estimates of mental health measures from the National Survey on Drug Use and Health (NSDUH) for the 50 U.S. states and District of Columbia. For each of the four survey periods (2015–16, 2018–19, 2021–22, and 2023–24), we selected the CSV files corresponding to major depressive episodes, any mental illness, and substance use disorder. 
+
+- **Major depressive episode** was defined as "a period of at least 2 weeks when a person experienced a depressed mood or loss of interest or pleasure in daily activities and had a majority of specified depression symptoms". 
+
+- **Any mental illness** was defined as "having a diagnosable mental, behavioral, or emotional disorder, other than a developmental or substance use disorder". 
+
+- **Substance use disorder** was defined as "meeting criteria for illicit drug or alcohol dependence or abuse" according to the DSM. 
+
+We first matched tables within a state, age group, and outcome. We then subtracted the earlier time period data from the later time period data for each state, age group, and outcome, and reported the resulting differences in percentage points. 2015-16 to 2018-19 was defined as the "before COVID" time period. 2018-19 to 2021-22 was defined as the "during COVID" time period. 2021-22 to 2023-24 was defined as the "after COVID" time period. 
+
+For example, an estimated rate of 8% for a given state, age group, and time period, increasing to 10% in a later time period, would signify an increase of 2% for that state, age group, and outcome. We then created maps showing how changes in mental health shifted over the different time periods.
 
 # Results
 

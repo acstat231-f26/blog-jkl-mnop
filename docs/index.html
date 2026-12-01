@@ -11,7 +11,7 @@
 <meta name="author" content="Leyna Tran">
 <meta name="dcterms.date" content="2026-12-01">
 
-<title>COVID-19 Pandemic: Impact on Mental Health Related Issues – Website title</title>
+<title>COVID-19 Pandemic: Impact on Mental Health Related Issues – JKL-MNOP</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -311,7 +311,7 @@ div.csl-indent {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Website title</span>
+    <span class="navbar-title">JKL-MNOP</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -321,18 +321,9 @@ div.csl-indent {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> <i class="bi bi-house" role="img">
+    <a class="nav-link active" href="./index.html" aria-current="page"> <i class="bi bi-virus2" role="img">
 </i> 
-<span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./another-page.html"> 
-<span class="menu-text">Another page</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./yet-another-page.html"> <i class="bi bi-arrow-through-heart-fill" role="img">
-</i> 
-<span class="menu-text">Yet another page with a custom label and icon</span></a>
+<span class="menu-text">Our Project</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -423,11 +414,19 @@ div.csl-indent {
 <li><p>Were there specific regions where mental health significantly improved or declined?</p></li>
 <li><p>How do the changes compare for U.S. adults ages 18–25 to those of adults ages 26 and older?</p></li>
 </ul>
-<p>We considered three different time periods for the same three mental health measures across two age groups of adults in all states. We calculated changes in major depressive episodes, overall mental illness, and substance use disorder for our two age groups during each time period and mapped changes within those periods to identify patterns.</p>
+<p>We considered three different time periods for the same three mental health measures across two age groups of adults in all states. We calculated changes in major depressive episodes, any mental illness, and substance use disorder for our two age groups during each time period and mapped changes within those periods to identify patterns.</p>
 <p>Mental health is often an overlooked part of public health. It can have serious implications on people’s quality of life, and we wanted to explore how things shifted before, during, and after the pandemic. We hoped that our results would give us more insight into specific ways mental health could be impacted by a pandemic and which states/regions are more vulnerable.</p>
 </section>
 <section id="data-and-approach" class="level1">
 <h1>Data and Approach</h1>
+<p>We downloaded twelve publicly available CSV files from <a href="https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/state-releases">SAMHSA</a>. The files are state-level estimates of mental health measures from the National Survey on Drug Use and Health (NSDUH) for the 50 U.S. states and District of Columbia. For each of the four survey periods (2015–16, 2018–19, 2021–22, and 2023–24), we selected the CSV files corresponding to major depressive episodes, any mental illness, and substance use disorder.</p>
+<ul>
+<li><p><strong>Major depressive episode</strong> was defined as “a period of at least 2 weeks when a person experienced a depressed mood or loss of interest or pleasure in daily activities and had a majority of specified depression symptoms”.</p></li>
+<li><p><strong>Any mental illness</strong> was defined as “having a diagnosable mental, behavioral, or emotional disorder, other than a developmental or substance use disorder”.</p></li>
+<li><p><strong>Substance use disorder</strong> was defined as “meeting criteria for illicit drug or alcohol dependence or abuse” according to the DSM.</p></li>
+</ul>
+<p>We first matched tables within a state, age group, and outcome. We then subtracted the earlier time period data from the later time period data for each state, age group, and outcome, and reported the resulting differences in percentage points. 2015-16 to 2018-19 was defined as the “before COVID” time period. 2018-19 to 2021-22 was defined as the “during COVID” time period. 2021-22 to 2023-24 was defined as the “after COVID” time period.</p>
+<p>For example, an estimated rate of 8% for a given state, age group, and time period, increasing to 10% in a later time period, would signify an increase of 2% for that state, age group, and outcome. We then created maps showing how changes in mental health shifted over the different time periods.</p>
 </section>
 <section id="results" class="level1">
 <h1>Results</h1>
