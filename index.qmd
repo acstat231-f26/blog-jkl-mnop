@@ -28,9 +28,9 @@ library(tidyr)
 library(dplyr)
 ```
 
-# Getting started
+# Introduction
 
-This is an example of a Quarto website. All the [Quarto markdown features](https://quarto.org/docs/authoring/markdown-basics.html) we learned for formatting text, adding headings and subheadings, adding code and output, adding labels and captions and whatnot work as usual.
+
 
 ## Website project structure
 
@@ -52,23 +52,6 @@ The website project folder/repo will contain the following files, at a minimum:
 
 - Additional qmd files: If you want to add subpages with their own content, create new qmd files in your root directory to do so, being sure to include them in the list of contents in your `_quarto.yml` file.
 
-### Other recommended content:
-
-Similar to the Shiny project, you will need to organize your wrangling scripts and data. You may also have other images or figures saved for displaying in your blog that will also need to be organized. Here are recommendations for organization.
-
-- `scripts`: Store wrangling scripts in their own folder
-
-- `data`: Store datasets in their own folder, being sure to separate raw data from clean/processed data. You can do this in one of two ways: two separate data folders in the root directory (e.g., `raw-data` and `data`) or two subfolders of a single `data` folder (subfolders called, for example, `raw`, `processed`).
-
-- `images`: Organize saved images or figures together in their own folder. Make sure you keep track of the source of the images or figures and credit the sources in some way in your page (include source in caption and/or link image to source)
-
-## Workflow
-
-1.  Edit contents of any files. Each new qmd file is a self-contained environment, so you will need to load any necessary packages and datasets for rendering that particular file at the top of that file.
-
-2.  After updating a qmd file, **Render** the qmd file. Note that the rendered files (.html etc) are in the `docs` folder. Keep them there!
-
-3.  Commit changes to website and PUSH to publish those changes.
 
 # Citations, cross-referencing, and linking between pages
 
@@ -152,19 +135,6 @@ I can't imagine a scenario where students should or would include videos within 
 The first figure of your blog will be used as the display image on our course's landing page!
 :::
 
-## Panel tabsets
-
-Use the following format to add information or tables or visualizations in [tabset panels](https://quarto.org/docs/interactive/layout.html#tabset-panel).
-
-::: panel-tabset
-### Tab 1
-
-Some information in one tab
-
-### Tab 2
-
-Some information in a different tab
-:::
 
 ## Panel layouts for content
 
@@ -215,7 +185,9 @@ lim <- bind_rows(sud_import, dep_ep_import, m_illness_import) %>%
   abs() %>%
   max(na.rm = TRUE)
 
-shared_scale <- scale_fill_gradient2(low = "red", mid = "white", high = "blue",
+shared_scale <- scale_fill_gradient2(low = "#7b3294", 
+                                     mid = "#f7f7f7", 
+                                     high = "#008837",
                                      midpoint = 0, limits = c(-lim, lim),
                                      name = "% change")
 
@@ -263,6 +235,15 @@ plot_usmap(data = sud_states, values = "percent_change", color = "white") +
 
 #SUD mapping 
 
+
+```
+## Age-Group Differences by State
+
+Use the following format to add information or tables or visualizations in [tabset panels](https://quarto.org/docs/interactive/layout.html#tabset-panel).
+
+::: panel-tabset
+```{r}
+
 all_data <- bind_rows(
   "Mental Illness"     = m_illness_import,
   "Depressive Episode" = dep_ep_import,
@@ -282,20 +263,39 @@ diff_table <- all_data %>%
   mutate(mean_diff = rowMeans(across(c(precovid, covid, postcovid)), na.rm = TRUE)) %>%
   mutate(across(where(is.numeric), ~ round(.x, 2)))
 
-mi_table  <- diff_table %>% filter(measure == "Mental Illness")     %>% select(-measure)
+
 dep_table <- diff_table %>% filter(measure == "Depressive Episode") %>% select(-measure)
+mi_table  <- diff_table %>% filter(measure == "Mental Illness")     %>% select(-measure)
 sud_table <- diff_table %>% filter(measure == "SUD")                %>% select(-measure)
 
 
-knitr::kable(mi_table,  caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)")
+
 knitr::kable(dep_table, caption = "Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)")
+knitr::kable(mi_table,caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)")
 knitr::kable(sud_table, caption = "SUD: Age-Group Difference in % Change (18–25 minus 26+)")
 
 #might be able to search in html format for kable 
 #might not pop out on html as formal list, could be "searchable" 
-
 ```
+
+### Major Depressive Episode
 
 ```{r}
-
+knitr::kable(dep_table, 
+             caption = "Age-Group Difference in % Change (18–25 minus 26+)")
 ```
+
+### Overall Mental Illness
+
+```{r}
+knitr::kable(mi_table,
+             caption = "Age-Group Difference in % Change (18–25 minus 26+)")
+```
+
+### Substance Use Disorder
+
+```{r}
+knitr::kable(sud_table, 
+             caption = "Age-Group Difference in % Change (18–25 minus 26+)")
+```
+:::

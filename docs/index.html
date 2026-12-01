@@ -351,13 +351,9 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#getting-started" id="toc-getting-started" class="nav-link active" data-scroll-target="#getting-started">Getting started</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
-  <li><a href="#website-project-structure" id="toc-website-project-structure" class="nav-link" data-scroll-target="#website-project-structure">Website project structure</a>
-  <ul class="collapse">
-  <li><a href="#other-recommended-content" id="toc-other-recommended-content" class="nav-link" data-scroll-target="#other-recommended-content">Other recommended content:</a></li>
-  </ul></li>
-  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow">Workflow</a></li>
+  <li><a href="#website-project-structure" id="toc-website-project-structure" class="nav-link" data-scroll-target="#website-project-structure">Website project structure</a></li>
   </ul></li>
   <li><a href="#citations-cross-referencing-and-linking-between-pages" id="toc-citations-cross-referencing-and-linking-between-pages" class="nav-link" data-scroll-target="#citations-cross-referencing-and-linking-between-pages">Citations, cross-referencing, and linking between pages</a>
   <ul class="collapse">
@@ -369,9 +365,9 @@ div.csl-indent {
   <li><a href="#quarto-website-features" id="toc-quarto-website-features" class="nav-link" data-scroll-target="#quarto-website-features">Quarto website features</a>
   <ul class="collapse">
   <li><a href="#including-images-or-gifs" id="toc-including-images-or-gifs" class="nav-link" data-scroll-target="#including-images-or-gifs">Including images or gifs</a></li>
-  <li><a href="#panel-tabsets" id="toc-panel-tabsets" class="nav-link" data-scroll-target="#panel-tabsets">Panel tabsets</a></li>
   <li><a href="#panel-layouts-for-content" id="toc-panel-layouts-for-content" class="nav-link" data-scroll-target="#panel-layouts-for-content">Panel layouts for content</a></li>
   <li><a href="#layouts-for-tables-and-visualizations-produced-by-code-chunks" id="toc-layouts-for-tables-and-visualizations-produced-by-code-chunks" class="nav-link" data-scroll-target="#layouts-for-tables-and-visualizations-produced-by-code-chunks">Layouts for tables and visualizations produced by code chunks</a></li>
+  <li><a href="#age-group-differences-by-state" id="toc-age-group-differences-by-state" class="nav-link" data-scroll-target="#age-group-differences-by-state">Age-Group Differences by State</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -383,7 +379,7 @@ div.csl-indent {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">COVID-19 Pandemic: Impact on Mental Health Related Issues</h1>
-<p class="subtitle lead">Investigating Pre, During, and Post-pandemic</p>
+<p class="subtitle lead">Investigating Pre, During, and Post-Pandemic</p>
 </div>
 
 
@@ -420,9 +416,8 @@ div.csl-indent {
 </header>
 
 
-<section id="getting-started" class="level1">
-<h1>Getting started</h1>
-<p>This is an example of a Quarto website. All the <a href="https://quarto.org/docs/authoring/markdown-basics.html">Quarto markdown features</a> we learned for formatting text, adding headings and subheadings, adding code and output, adding labels and captions and whatnot work as usual.</p>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
 <section id="website-project-structure" class="level2">
 <h2 class="anchored" data-anchor-id="website-project-structure">Website project structure</h2>
 <p>The website project folder/repo will contain the following files, at a minimum:</p>
@@ -436,23 +431,6 @@ div.csl-indent {
 <li><p><code>styles.css</code>: This file is currently empty, but if you want to modify or replace the default theme, do so here using CSS. Students in the past have used custom color palettes or custom fonts, for example.</p></li>
 <li><p>Additional qmd files: If you want to add subpages with their own content, create new qmd files in your root directory to do so, being sure to include them in the list of contents in your <code>_quarto.yml</code> file.</p></li>
 </ul>
-<section id="other-recommended-content" class="level3">
-<h3 class="anchored" data-anchor-id="other-recommended-content">Other recommended content:</h3>
-<p>Similar to the Shiny project, you will need to organize your wrangling scripts and data. You may also have other images or figures saved for displaying in your blog that will also need to be organized. Here are recommendations for organization.</p>
-<ul>
-<li><p><code>scripts</code>: Store wrangling scripts in their own folder</p></li>
-<li><p><code>data</code>: Store datasets in their own folder, being sure to separate raw data from clean/processed data. You can do this in one of two ways: two separate data folders in the root directory (e.g., <code>raw-data</code> and <code>data</code>) or two subfolders of a single <code>data</code> folder (subfolders called, for example, <code>raw</code>, <code>processed</code>).</p></li>
-<li><p><code>images</code>: Organize saved images or figures together in their own folder. Make sure you keep track of the source of the images or figures and credit the sources in some way in your page (include source in caption and/or link image to source)</p></li>
-</ul>
-</section>
-</section>
-<section id="workflow" class="level2">
-<h2 class="anchored" data-anchor-id="workflow">Workflow</h2>
-<ol type="1">
-<li><p>Edit contents of any files. Each new qmd file is a self-contained environment, so you will need to load any necessary packages and datasets for rendering that particular file at the top of that file.</p></li>
-<li><p>After updating a qmd file, <strong>Render</strong> the qmd file. Note that the rendered files (.html etc) are in the <code>docs</code> folder. Keep them there!</p></li>
-<li><p>Commit changes to website and PUSH to publish those changes.</p></li>
-</ol>
 </section>
 </section>
 <section id="citations-cross-referencing-and-linking-between-pages" class="level1">
@@ -556,21 +534,6 @@ Note
 </div>
 </div>
 </section>
-<section id="panel-tabsets" class="level2">
-<h2 class="anchored" data-anchor-id="panel-tabsets">Panel tabsets</h2>
-<p>Use the following format to add information or tables or visualizations in <a href="https://quarto.org/docs/interactive/layout.html#tabset-panel">tabset panels</a>.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Tab 1</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Tab 2</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Some information in one tab</p>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>Some information in a different tab</p>
-</div>
-</div>
-</div>
-</section>
 <section id="panel-layouts-for-content" class="level2">
 <h2 class="anchored" data-anchor-id="panel-layouts-for-content">Panel layouts for content</h2>
 <p>Use the following format to have more control over the <a href="https://quarto.org/docs/authoring/figures.html#complex-layouts">panel layout</a> of various components.</p>
@@ -638,8 +601,21 @@ Table&nbsp;1: Percent Changes in the United States Population for Depressive Epi
 </figure>
 </div>
 </div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="age-group-differences-by-state" class="level2">
+<h2 class="anchored" data-anchor-id="age-group-differences-by-state">Age-Group Differences by State</h2>
+<p>Use the following format to add information or tables or visualizations in <a href="https://quarto.org/docs/interactive/layout.html#tabset-panel">tabset panels</a>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Major Depressive Episode</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Overall Mental Illness</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Substance Use Disorder</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
+<table class="caption-top table table-sm table-striped small">
 <caption>Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)</caption>
 <thead>
 <tr class="header">
@@ -1011,8 +987,12 @@ Table&nbsp;1: Percent Changes in the United States Population for Depressive Epi
 </tbody>
 </table>
 </div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
+<table class="caption-top table table-sm table-striped small">
 <caption>Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)</caption>
 <thead>
 <tr class="header">
@@ -1384,8 +1364,12 @@ Table&nbsp;1: Percent Changes in the United States Population for Depressive Epi
 </tbody>
 </table>
 </div>
+</div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div class="cell">
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
+<table class="caption-top table table-sm table-striped small">
 <caption>SUD: Age-Group Difference in % Change (18–25 minus 26+)</caption>
 <thead>
 <tr class="header">
@@ -1758,7 +1742,7 @@ Table&nbsp;1: Percent Changes in the United States Population for Depressive Epi
 </table>
 </div>
 </div>
-</figure>
+</div>
 </div>
 </div>
 
