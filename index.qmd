@@ -1,6 +1,6 @@
 ---
 title: "COVID-19 Pandemic: Impact on Mental Health Related Issues"
-subtitle: "Investigating Pre, During, and Post-pandemic"
+subtitle: "Investigating Pre, During, and Post-Pandemic"
 author: 
 - "Jerry Zhu"
 - "Kylie Park-Allas"
