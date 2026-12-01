@@ -47,11 +47,11 @@ Mental health is often an overlooked part of public health. It can have serious 
 
 We downloaded twelve publicly available CSV files from [SAMHSA](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/state-releases). The files are state-level estimates of mental health measures from the National Survey on Drug Use and Health (NSDUH) for the 50 U.S. states and District of Columbia. For each of the four survey periods (2015–16, 2018–19, 2021–22, and 2023–24), we selected the CSV files corresponding to major depressive episodes, any mental illness, and substance use disorder. 
 
-- **Major depressive episode** was defined as "a period of at least 2 weeks when a person experienced a depressed mood or loss of interest or pleasure in daily activities and had a majority of specified depression symptoms". 
+- **Major Depressive Episode** was defined as "a period of at least 2 weeks when a person experienced a depressed mood or loss of interest or pleasure in daily activities and had a majority of specified depression symptoms". 
 
-- **Any mental illness** was defined as "having a diagnosable mental, behavioral, or emotional disorder, other than a developmental or substance use disorder". 
+- **Any Mental Illness** was defined as "having a diagnosable mental, behavioral, or emotional disorder, other than a developmental or substance use disorder". 
 
-- **Substance use disorder** was defined as "meeting criteria for illicit drug or alcohol dependence or abuse" according to the DSM. 
+- **Substance Use Disorder** was defined as "meeting criteria for illicit drug or alcohol dependence or abuse" according to the DSM. 
 
 We first matched tables within a state, age group, and outcome. We then subtracted the earlier time period data from the later time period data for each state, age group, and outcome, and reported the resulting differences in percentage points. 2015-16 to 2018-19 was defined as the "before COVID" time period. 2018-19 to 2021-22 was defined as the "during COVID" time period. 2021-22 to 2023-24 was defined as the "after COVID" time period. 
 
