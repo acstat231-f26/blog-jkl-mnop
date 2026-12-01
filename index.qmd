@@ -59,89 +59,6 @@ For example, an estimated rate of 8% for a given state, age group, and time peri
 
 # Results
 
-## Website project structure
-
-The website project folder/repo will contain the following files, at a minimum:
-
-- `_quarto.yml`: A configuration file that controls the YAML content, similar to what we typically see at the top of our qmd files.
-
-  Use this file to add or remove additional subpages, change the overall website title, customize the [navigation bar contents and layout](https://quarto.org/docs/websites/website-navigation.html), change the [website theme](https://quarto.org/docs/output-formats/html-themes.html), and set any other default formatting options such as code chunk options.
-
-- `index.qmd`: This is the landing page of your website. This file must be called *index.qmd* and must be located in the root directory of the project.
-
-  Use this page, at a minimum, to introduce your project. From there you can either fully include the contents of the project or use additional qmd files to create subpages of your website (perhaps explaining the structure of the website to the user on this landing page).
-
-- `bib` folder: Contains the bibliography file, which you should edit to include your resources, and a *.csl* file that tells Quarto how to format in-text citations and the bibliography list according to the American Statistical Association citation style.
-
-- `docs` folder: The rendered content of the website will be located here.
-
-- `styles.css`: This file is currently empty, but if you want to modify or replace the default theme, do so here using CSS. Students in the past have used custom color palettes or custom fonts, for example.
-
-- Additional qmd files: If you want to add subpages with their own content, create new qmd files in your root directory to do so, being sure to include them in the list of contents in your `_quarto.yml` file.
-
-
-# Citations, cross-referencing, and linking between pages
-
-## Cross-referencing
-
-You should use code chunk labels and in-text [cross-references for figures and tables](https://quarto.org/docs/authoring/cross-references.html#computations) (see the *Knitr* examples at the link).
-
-Quarto additionally provides similar syntax for [creating labels for and cross-referencing equations](https://quarto.org/docs/authoring/cross-references.html#equations), [creating labels for and cross-referencing sections](https://quarto.org/docs/authoring/cross-references.html#sections), and using code chunk options of the form `lst-label: lst-your-listing-label` and `lst-cap: Code chunk caption` to be able to cross-reference displayed code chunks (or "listings") using the syntax `@lst-your-listing-label` within the text.
-
-These are not required for this project but are good practice.
-
-## Creating and linking to subpages
-
-You can create subpages by simply creating new qmd files. Any subpage you want to include on the website should be added to the website navigation list in the `_quarto.yml` file.
-
-You can [link to another page on the website](another-page.qmd) by using just the filepath to the corresponding qmd file. You can also [link directly to a section of a subpage](yet-another-page.qmd#sec-note).
-
-## Creating the bibliography
-
-One of the new challenges of Quarto, relative to a Word or Google doc, is learning how to build a bibliography and use the specified citation keys to write in-text citations.
-
-All items you plan to cite should be added to the `library.bib` bibliography file, which *you can open from within RStudio and edit just like any other text file*. You should use standard bibtex syntax for each entry, following the examples provided. If the resource you are using doesn't already provide a way to generate a bibtex entry, I recommend using [zoterobib](https://zbib.org) to generate the appropriate syntax (must change the Bibliography style to "BibTeX generic citation style"). The entries currently in `library.bib` are intended to provide syntax examples that capture the range of entries you are most likely to use. **You will need to delete and replace the contents of `library.bib` with your own citation entries.**
-
-::: callout-note
-The examples in `library.bib` are nicely formatted so you can read and follow the patterns, but formatting and order of the `library.bib` file doesn't actually matter and will not be assessed. Just be sure the citations are as complete as possible (authors, titles, dates, urls, dois, etc.).
-:::
-
-``` markdown
-@book{hadley2016,
-  author = {Hadley, Wickham}, 
-  title = {ggplot2: Elegant Graphics for Data Analysis}, 
-  url  = {https://ggplot2-book.org},
-  publisher = {Springer},
-  address = {New York, NY},
-  type = {Online book},
-  year = {2016},
-  edition = {3}
-}
-```
-
-## Creating in-text citations
-
-Items you cite in the text will be automatically added to a list of References at the bottom of the corresponding page. To cite a reference in the text, use the corresponding *citation key* (the first item in each bibtex entry---it shouldn't have any spaces or special characters) and format the citation using the appropriate [quarto format for in-text citations](https://quarto.org/docs/authoring/citations.html#sec-citations). This is similar to how we cross-reference tables and figures from code chunk labels. For example, the syntax
-
-```         
-@hadley2016 provides excellent examples of customizing our visualizations using **ggplot2**.
-```
-
-produces the following text:
-
-> @hadley2016 provides excellent examples of customizing our visualizations using **ggplot2**.
-
-And the corresponding reference is listed in full at the bottom of this page.
-
-
-## Layouts for tables and visualizations produced by code chunks
-
-For details on how to layout subfigures from multiple graphs produced by the same code chunk, see the examples in the **Knitr** tabs of the sections on [figure layouts, subcaptions, and custom layouts](https://quarto.org/docs/authoring/figures.html#layout).
-
-The same syntax shown across the linked examples can be used to create subtables by replacing `fig-cap` and `fig-subcap` with `tbl-cap` and `tbl-subcap`.
-
-Two examples in @tbl-layout and @fig-layout below are borrowed and slightly modified from the linked sections.
-
 ```{r}
 #| label: map-prep
 #| out-width: "100%"
@@ -223,12 +140,23 @@ plot_usmap(data = sud_states, values = "percent_change", color = "white") +
   labs(title = "Substance Use Disorder: Percent Change by State, Period, and Age Group")
 
 #SUD mapping 
-
-
 ```
+
+### Before COVID-19 (2015–16 to 2018–19)
+
+Estimated rates of major depressive episodes and mental illness rose across much of the country. Changes in substance use disorder were generally smaller, with increases in some areas and decreases in others.
+
+### During COVID-19 (2018–19 to 2021–22)
+
+The middle panels show higher estimates in 2021–22 than in 2018–19 across much of the country for all three measures. These differences leave open how much rates changed during the pandemic itself.
+
+### After COVID-19 (2021–22 to 2023–24)
+
+Estimated rates of major depressive episodes fell in many parts of the country, especially among younger adults. Mental illness and substance use disorder showed a mix of increases and decreases.
+
 ## Age-Group Differences by State
 
-Use the following format to add information or tables or visualizations in [tabset panels](https://quarto.org/docs/interactive/layout.html#tabset-panel).
+Compare the two age groups across states
 
 ::: panel-tabset
 ```{r}
@@ -288,6 +216,8 @@ knitr::kable(sud_table,
              caption = "Age-Group Difference in % Change (18–25 minus 26+)")
 ```
 :::
+
+Overall, the 18-25 age group experienced greater changes in mental health measures than the 26+ group.
 
 ## Limitations
 

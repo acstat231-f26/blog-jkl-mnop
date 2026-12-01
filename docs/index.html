@@ -30,62 +30,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -346,15 +291,9 @@ div.csl-indent {
   <li><a href="#data-and-approach" id="toc-data-and-approach" class="nav-link" data-scroll-target="#data-and-approach">Data and Approach</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
   <ul class="collapse">
-  <li><a href="#website-project-structure" id="toc-website-project-structure" class="nav-link" data-scroll-target="#website-project-structure">Website project structure</a></li>
-  </ul></li>
-  <li><a href="#citations-cross-referencing-and-linking-between-pages" id="toc-citations-cross-referencing-and-linking-between-pages" class="nav-link" data-scroll-target="#citations-cross-referencing-and-linking-between-pages">Citations, cross-referencing, and linking between pages</a>
-  <ul class="collapse">
-  <li><a href="#cross-referencing" id="toc-cross-referencing" class="nav-link" data-scroll-target="#cross-referencing">Cross-referencing</a></li>
-  <li><a href="#creating-and-linking-to-subpages" id="toc-creating-and-linking-to-subpages" class="nav-link" data-scroll-target="#creating-and-linking-to-subpages">Creating and linking to subpages</a></li>
-  <li><a href="#creating-the-bibliography" id="toc-creating-the-bibliography" class="nav-link" data-scroll-target="#creating-the-bibliography">Creating the bibliography</a></li>
-  <li><a href="#creating-in-text-citations" id="toc-creating-in-text-citations" class="nav-link" data-scroll-target="#creating-in-text-citations">Creating in-text citations</a></li>
-  <li><a href="#layouts-for-tables-and-visualizations-produced-by-code-chunks" id="toc-layouts-for-tables-and-visualizations-produced-by-code-chunks" class="nav-link" data-scroll-target="#layouts-for-tables-and-visualizations-produced-by-code-chunks">Layouts for tables and visualizations produced by code chunks</a></li>
+  <li><a href="#before-covid-19-201516-to-201819" id="toc-before-covid-19-201516-to-201819" class="nav-link" data-scroll-target="#before-covid-19-201516-to-201819">Before COVID-19 (2015–16 to 2018–19)</a></li>
+  <li><a href="#during-covid-19-201819-to-202122" id="toc-during-covid-19-201819-to-202122" class="nav-link" data-scroll-target="#during-covid-19-201819-to-202122">During COVID-19 (2018–19 to 2021–22)</a></li>
+  <li><a href="#after-covid-19-202122-to-202324" id="toc-after-covid-19-202122-to-202324" class="nav-link" data-scroll-target="#after-covid-19-202122-to-202324">After COVID-19 (2021–22 to 2023–24)</a></li>
   <li><a href="#age-group-differences-by-state" id="toc-age-group-differences-by-state" class="nav-link" data-scroll-target="#age-group-differences-by-state">Age-Group Differences by State</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   </ul></li>
@@ -430,77 +369,6 @@ div.csl-indent {
 </section>
 <section id="results" class="level1">
 <h1>Results</h1>
-<section id="website-project-structure" class="level2">
-<h2 class="anchored" data-anchor-id="website-project-structure">Website project structure</h2>
-<p>The website project folder/repo will contain the following files, at a minimum:</p>
-<ul>
-<li><p><code>_quarto.yml</code>: A configuration file that controls the YAML content, similar to what we typically see at the top of our qmd files.</p>
-<p>Use this file to add or remove additional subpages, change the overall website title, customize the <a href="https://quarto.org/docs/websites/website-navigation.html">navigation bar contents and layout</a>, change the <a href="https://quarto.org/docs/output-formats/html-themes.html">website theme</a>, and set any other default formatting options such as code chunk options.</p></li>
-<li><p><code>index.qmd</code>: This is the landing page of your website. This file must be called <em>index.qmd</em> and must be located in the root directory of the project.</p>
-<p>Use this page, at a minimum, to introduce your project. From there you can either fully include the contents of the project or use additional qmd files to create subpages of your website (perhaps explaining the structure of the website to the user on this landing page).</p></li>
-<li><p><code>bib</code> folder: Contains the bibliography file, which you should edit to include your resources, and a <em>.csl</em> file that tells Quarto how to format in-text citations and the bibliography list according to the American Statistical Association citation style.</p></li>
-<li><p><code>docs</code> folder: The rendered content of the website will be located here.</p></li>
-<li><p><code>styles.css</code>: This file is currently empty, but if you want to modify or replace the default theme, do so here using CSS. Students in the past have used custom color palettes or custom fonts, for example.</p></li>
-<li><p>Additional qmd files: If you want to add subpages with their own content, create new qmd files in your root directory to do so, being sure to include them in the list of contents in your <code>_quarto.yml</code> file.</p></li>
-</ul>
-</section>
-</section>
-<section id="citations-cross-referencing-and-linking-between-pages" class="level1">
-<h1>Citations, cross-referencing, and linking between pages</h1>
-<section id="cross-referencing" class="level2">
-<h2 class="anchored" data-anchor-id="cross-referencing">Cross-referencing</h2>
-<p>You should use code chunk labels and in-text <a href="https://quarto.org/docs/authoring/cross-references.html#computations">cross-references for figures and tables</a> (see the <em>Knitr</em> examples at the link).</p>
-<p>Quarto additionally provides similar syntax for <a href="https://quarto.org/docs/authoring/cross-references.html#equations">creating labels for and cross-referencing equations</a>, <a href="https://quarto.org/docs/authoring/cross-references.html#sections">creating labels for and cross-referencing sections</a>, and using code chunk options of the form <code>lst-label: lst-your-listing-label</code> and <code>lst-cap: Code chunk caption</code> to be able to cross-reference displayed code chunks (or “listings”) using the syntax <code>@lst-your-listing-label</code> within the text.</p>
-<p>These are not required for this project but are good practice.</p>
-</section>
-<section id="creating-and-linking-to-subpages" class="level2">
-<h2 class="anchored" data-anchor-id="creating-and-linking-to-subpages">Creating and linking to subpages</h2>
-<p>You can create subpages by simply creating new qmd files. Any subpage you want to include on the website should be added to the website navigation list in the <code>_quarto.yml</code> file.</p>
-<p>You can <a href="./another-page.html">link to another page on the website</a> by using just the filepath to the corresponding qmd file. You can also <a href="./yet-another-page.html#sec-note">link directly to a section of a subpage</a>.</p>
-</section>
-<section id="creating-the-bibliography" class="level2">
-<h2 class="anchored" data-anchor-id="creating-the-bibliography">Creating the bibliography</h2>
-<p>One of the new challenges of Quarto, relative to a Word or Google doc, is learning how to build a bibliography and use the specified citation keys to write in-text citations.</p>
-<p>All items you plan to cite should be added to the <code>library.bib</code> bibliography file, which <em>you can open from within RStudio and edit just like any other text file</em>. You should use standard bibtex syntax for each entry, following the examples provided. If the resource you are using doesn’t already provide a way to generate a bibtex entry, I recommend using <a href="https://zbib.org">zoterobib</a> to generate the appropriate syntax (must change the Bibliography style to “BibTeX generic citation style”). The entries currently in <code>library.bib</code> are intended to provide syntax examples that capture the range of entries you are most likely to use. <strong>You will need to delete and replace the contents of <code>library.bib</code> with your own citation entries.</strong></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The examples in <code>library.bib</code> are nicely formatted so you can read and follow the patterns, but formatting and order of the <code>library.bib</code> file doesn’t actually matter and will not be assessed. Just be sure the citations are as complete as possible (authors, titles, dates, urls, dois, etc.).</p>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a>@book{hadley2016,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>  author = {Hadley, Wickham}, </span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>  title = {ggplot2: Elegant Graphics for Data Analysis}, </span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>  url  = {https://ggplot2-book.org},</span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>  publisher = {Springer},</span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>  address = {New York, NY},</span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>  type = {Online book},</span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>  year = {2016},</span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>  edition = {3}</span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="creating-in-text-citations" class="level2">
-<h2 class="anchored" data-anchor-id="creating-in-text-citations">Creating in-text citations</h2>
-<p>Items you cite in the text will be automatically added to a list of References at the bottom of the corresponding page. To cite a reference in the text, use the corresponding <em>citation key</em> (the first item in each bibtex entry—it shouldn’t have any spaces or special characters) and format the citation using the appropriate <a href="https://quarto.org/docs/authoring/citations.html#sec-citations">quarto format for in-text citations</a>. This is similar to how we cross-reference tables and figures from code chunk labels. For example, the syntax</p>
-<pre><code>@hadley2016 provides excellent examples of customizing our visualizations using **ggplot2**.</code></pre>
-<p>produces the following text:</p>
-<blockquote class="blockquote">
-<p><span class="citation" data-cites="hadley2016">Hadley (<a href="#ref-hadley2016" role="doc-biblioref">2016</a>)</span> provides excellent examples of customizing our visualizations using <strong>ggplot2</strong>.</p>
-</blockquote>
-<p>And the corresponding reference is listed in full at the bottom of this page.</p>
-</section>
-<section id="layouts-for-tables-and-visualizations-produced-by-code-chunks" class="level2">
-<h2 class="anchored" data-anchor-id="layouts-for-tables-and-visualizations-produced-by-code-chunks">Layouts for tables and visualizations produced by code chunks</h2>
-<p>For details on how to layout subfigures from multiple graphs produced by the same code chunk, see the examples in the <strong>Knitr</strong> tabs of the sections on <a href="https://quarto.org/docs/authoring/figures.html#layout">figure layouts, subcaptions, and custom layouts</a>.</p>
-<p>The same syntax shown across the linked examples can be used to create subtables by replacing <code>fig-cap</code> and <code>fig-subcap</code> with <code>tbl-cap</code> and <code>tbl-subcap</code>.</p>
-<p>Two examples in <strong>?@tbl-layout</strong> and <strong>?@fig-layout</strong> below are borrowed and slightly modified from the linked sections.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -528,10 +396,21 @@ Note
 </div>
 </div>
 </div>
+<section id="before-covid-19-201516-to-201819" class="level3">
+<h3 class="anchored" data-anchor-id="before-covid-19-201516-to-201819">Before COVID-19 (2015–16 to 2018–19)</h3>
+<p>Estimated rates of major depressive episodes and mental illness rose across much of the country. Changes in substance use disorder were generally smaller, with increases in some areas and decreases in others.</p>
+</section>
+<section id="during-covid-19-201819-to-202122" class="level3">
+<h3 class="anchored" data-anchor-id="during-covid-19-201819-to-202122">During COVID-19 (2018–19 to 2021–22)</h3>
+<p>The middle panels show higher estimates in 2021–22 than in 2018–19 across much of the country for all three measures. These differences leave open how much rates changed during the pandemic itself.</p>
+</section>
+<section id="after-covid-19-202122-to-202324" class="level3">
+<h3 class="anchored" data-anchor-id="after-covid-19-202122-to-202324">After COVID-19 (2021–22 to 2023–24)</h3>
+<p>Estimated rates of major depressive episodes fell in many parts of the country, especially among younger adults. Mental illness and substance use disorder showed a mix of increases and decreases.</p>
 </section>
 <section id="age-group-differences-by-state" class="level2">
 <h2 class="anchored" data-anchor-id="age-group-differences-by-state">Age-Group Differences by State</h2>
-<p>Use the following format to add information or tables or visualizations in <a href="https://quarto.org/docs/interactive/layout.html#tabset-panel">tabset panels</a>.</p>
+<p>Compare the two age groups across states</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Major Depressive Episode</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Overall Mental Illness</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Substance Use Disorder</a></li></ul>
 <div class="tab-content">
@@ -1668,6 +1547,7 @@ Note
 </div>
 </div>
 </div>
+<p>Overall, the 18-25 age group experienced greater changes in mental health measures than the 26+ group.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
@@ -1676,17 +1556,12 @@ Note
 </section>
 </section>
 <section id="conclusion" class="level1">
-
-
+<h1>Conclusion</h1>
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Conclusion</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
-<div id="ref-hadley2016" class="csl-entry" role="listitem">
-Hadley, W. (2016), <em><a href="https://ggplot2-book.org"><span class="nocase">ggplot2</span>: Elegant graphics for data analysis</a></em>, Online book, New York, NY: Springer.
-</div>
-</div></section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
