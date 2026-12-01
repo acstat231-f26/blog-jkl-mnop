@@ -30,7 +30,26 @@ library(dplyr)
 
 # Introduction
 
+The COVID-19 pandemic disrupted daily life across the world, and one factor that changed as a result was mental health. Specifically, we wanted to understand these following questions: 
 
+- How did mental health change during the COVID-19 pandemic in the U.S. states? 
+
+- Were there specific regions where mental health significantly improved or declined? 
+
+- How do the changes compare for U.S. adults ages 18–25 to those of adults ages 26 and older?
+
+We considered three different time periods for the same three mental health measures across two age groups of adults in all states. We calculated changes in major depressive episodes, overall mental illness, and substance use disorder for our two age groups during each time period and mapped changes within those periods to identify patterns. 
+
+Mental health is often an overlooked part of public health. It can have serious implications on people’s quality of life, and we wanted to explore how things shifted before, during, and after the pandemic. We hoped that our results would give us more insight into specific ways mental health could be impacted by a pandemic and which states/regions are more vulnerable.
+
+
+# Data and Approach
+
+# Results
+
+# Limitations
+
+# Conclusion
 
 ## Website project structure
 
@@ -185,9 +204,9 @@ lim <- bind_rows(sud_import, dep_ep_import, m_illness_import) %>%
   abs() %>%
   max(na.rm = TRUE)
 
-shared_scale <- scale_fill_gradient2(low = "#7b3294", 
+shared_scale <- scale_fill_gradient2(low = "#0571b0", 
                                      mid = "#f7f7f7", 
-                                     high = "#008837",
+                                     high = "#ca0020",
                                      midpoint = 0, limits = c(-lim, lim),
                                      name = "% change")
 
