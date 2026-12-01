@@ -68,7 +68,6 @@ dataset_23_24 <- dataset_list1[10:12]
 # add corresponding year to the end of variables in each dataset
 # except for the state variable
 # go through each dataset in the lists
-dataset_15_16 <- map(dataset_15_16, ~ rename(.x, ))
 dataset_15_16 <- lapply(dataset_15_16, function(df) {
   df |>
     rename_with(~ paste0(., " 15_16"), -"State") 
@@ -142,7 +141,7 @@ sud_change <- sud_all_yrs |>
     precovid_age18_25 = age18_25_estimate_18_19 - age18_25_estimate_15_16,
     precovid_age26plus=  age26plus_estimate_18_19 - age26plus_estimate_15_16,
     covid_age18_25 = age18_25_estimate_21_22 - age18_25_estimate_18_19,
-    covid_age26plus=  age26plus_estimate_21_22 - age18_25_estimate_18_19,
+    covid_age26plus=  age26plus_estimate_21_22 - age26plus_estimate_18_19,
     postcovid_age18_25 = age18_25_estimate_23_24 - age18_25_estimate_21_22,
     postcovid_age26plus=  age26plus_estimate_23_24 - age26plus_estimate_21_22,
   ) |>
@@ -154,7 +153,7 @@ dep_ep_change <- dep_ep_all_yrs |>
     precovid_age18_25 = age18_25_estimate_18_19 - age18_25_estimate_15_16,
     precovid_age26plus=  age26plus_estimate_18_19 - age26plus_estimate_15_16,
     covid_age18_25 = age18_25_estimate_21_22 - age18_25_estimate_18_19,
-    covid_age26plus=  age26plus_estimate_21_22 - age18_25_estimate_18_19,
+    covid_age26plus=  age26plus_estimate_21_22 - age26plus_estimate_18_19,
     postcovid_age18_25 = age18_25_estimate_23_24 - age18_25_estimate_21_22,
     postcovid_age26plus=  age26plus_estimate_23_24 - age26plus_estimate_21_22,
   ) |>
@@ -166,7 +165,7 @@ m_illness_change <- m_illness_all_yrs |>
     precovid_age18_25 = age18_25_estimate_18_19 - age18_25_estimate_15_16,
     precovid_age26plus=  age26plus_estimate_18_19 - age26plus_estimate_15_16,
     covid_age18_25 = age18_25_estimate_21_22 - age18_25_estimate_18_19,
-    covid_age26plus=  age26plus_estimate_21_22 - age18_25_estimate_18_19,
+    covid_age26plus=  age26plus_estimate_21_22 - age26plus_estimate_18_19,
     postcovid_age18_25 = age18_25_estimate_23_24 - age18_25_estimate_21_22,
     postcovid_age26plus=  age26plus_estimate_23_24 - age26plus_estimate_21_22,
   ) |>
