@@ -221,7 +221,6 @@ Two examples in @tbl-layout and @fig-layout below are borrowed and slightly modi
 #| tbl-subcap: 
 #|   - "First Three Graphs Illustrating Percent Changes"
 #|   - "Table Averages for Percentage Change Per Condition and State"
-#| layout-ncol: 2
 
 
 
@@ -251,7 +250,7 @@ dep_states$year_interval <- factor(dep_states$year_interval,
 plot_usmap(data = dep_states, values = "percent_change", color = "white") +
   shared_scale +
   facet_grid(age ~ year_interval) +
-  labs(title = "Depressive Episodes: Percent Change by State, Period, and Age Group")
+  labs(title = "Major Depressive Episode: Percent Change by State, Period, and Age Group")
 #depressive episode, percent change 
 
 states_df <- m_illness_import %>%
@@ -265,7 +264,7 @@ states_df$year_interval <- factor(states_df$year_interval,
 plot_usmap(data = states_df, values = "percent_change", color = "white") +
   shared_scale +
   facet_grid(age ~ year_interval) +
-  labs(title = "Mental Illness Reported Percent Change by State, Period, and Age Group")
+  labs(title = "Any Mental Illness: Percent Change by State, Period, and Age Group")
 #mental illness, percent change 
 
 sud_states <- sud_import %>%
