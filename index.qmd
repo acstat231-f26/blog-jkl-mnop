@@ -256,7 +256,7 @@ plot_usmap(data = states_df, values = "percent_change", color = "white") +
   scale_fill_gradient2(low = "red", mid = "white", high = "blue",
                        midpoint = 0, name = "% change") +
   facet_grid(age ~ year_interval) +
-  labs(title = "Percent Change by State, Period, and Age Group")
+  labs(title = "Mental Illness Reported Percent Change by State, Period, and Age Group")
 #mental illness, percent change 
 
 sud_states <- sud_import %>%
