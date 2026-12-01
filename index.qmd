@@ -264,7 +264,7 @@ states_df$year_interval <- factor(states_df$year_interval,
 plot_usmap(data = states_df, values = "percent_change", color = "white") +
   shared_scale +
   facet_grid(age ~ year_interval) +
-  labs(title = "Any Mental Illness: Percent Change by State, Period, and Age Group")
+  labs(title = "Overall Mental Illness: Percent Change by State, Period, and Age Group")
 #mental illness, percent change 
 
 sud_states <- sud_import %>%
@@ -305,8 +305,6 @@ mi_table  <- diff_table %>% filter(measure == "Mental Illness")     %>% select(-
 dep_table <- diff_table %>% filter(measure == "Depressive Episode") %>% select(-measure)
 sud_table <- diff_table %>% filter(measure == "SUD")                %>% select(-measure)
 
-
-knitr::kable(diff_table)
 
 knitr::kable(mi_table,  caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)")
 knitr::kable(dep_table, caption = "Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)")
