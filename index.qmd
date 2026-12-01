@@ -294,8 +294,17 @@ diff_table <- all_data %>%
   mutate(mean_diff = rowMeans(across(c(precovid, covid, postcovid)), na.rm = TRUE)) %>%
   mutate(across(where(is.numeric), ~ round(.x, 2)))
 
+mi_table  <- diff_table %>% filter(measure == "Mental Illness")     %>% select(-measure)
+dep_table <- diff_table %>% filter(measure == "Depressive Episode") %>% select(-measure)
+sud_table <- diff_table %>% filter(measure == "SUD")                %>% select(-measure)
+
 
 knitr::kable(diff_table)
+
+knitr::kable(mi_table,  caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)")
+knitr::kable(dep_table, caption = "Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)")
+knitr::kable(sud_table, caption = "SUD: Age-Group Difference in % Change (18–25 minus 26+)")
+
 #might be able to search in html format for kable 
 #might not pop out on html as formal list, could be "searchable" 
 
