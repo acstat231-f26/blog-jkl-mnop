@@ -77,9 +77,9 @@ lim <- bind_rows(sud_import, dep_ep_import, m_illness_import) |>
   abs() |>
   max(na.rm = TRUE)
 
-shared_scale <- scale_fill_gradient2(low = "#0571b0", 
-                                     mid = "#f7f7f7", 
-                                     high = "#ca0020",
+shared_scale <- scale_fill_gradient2(low = "#2c7bb6", 
+                                     mid = "#ffffbf", 
+                                     high = "#d7191c",
                                      midpoint = 0, limits = c(-lim, lim),
                                      name = "% change")
 ```
