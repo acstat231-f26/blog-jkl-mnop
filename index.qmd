@@ -5,7 +5,7 @@ author:
 - "Jerry Zhu"
 - "Kylie Park-Allas"
 - "Leyna Tran"
-abstract: "This project is illustrating the differences in multiple mental health sectors before, during, and after the COVID-19 Pandemic. We chose these symptoms to investigate the impact that the pandemic had on the American population"
+abstract: "This project illustrates the differences in multiple mental health measure before, during, and after the COVID-19 Pandemic across the different U.S. states. We chose these symptoms to investigate the impact that the pandemic had on the American population."
 ---
 
 ```{r}
@@ -46,10 +46,6 @@ Mental health is often an overlooked part of public health. It can have serious 
 # Data and Approach
 
 # Results
-
-# Limitations
-
-# Conclusion
 
 ## Website project structure
 
@@ -125,57 +121,6 @@ produces the following text:
 
 And the corresponding reference is listed in full at the bottom of this page.
 
-# Quarto website features
-
-Below I demonstrate examples for customizing aspects of your webpage. In the `_quarto.yml` file you'll see additional links and information about customizing the website further.
-
-::: callout-warning
-Focus on completing the blog content first! You can play with features and customization *after* you're happy with the contents of the blog.
-:::
-
-## Including images or gifs
-
-I would strongly recommend using **knitr**'s `include_graphics()` functions within code chunks to include images or gifs within your blog. This makes it easier to modify figures, add captions and links, and visually find the code for figures quickly if you need to modify something about the output. There is also [markdown syntax to display or embed images](https://quarto.org/docs/authoring/figures.html), but I would typically not recommend it.
-
-```{r}
-#| fig-cap: "Image courtesy of giphy.com"
-#| fig-align: center
-#| out-width: 100%
-#| fig-link: "https://giphy.com/gifs/insecurehbo-3og0IT6sIWd1eh7bJm"
-
-include_graphics("https://i.giphy.com/3og0IT6sIWd1eh7bJm.webp")
-```
-
-Either approach will take either a filepath to a stored file or a URL to an image or gif. Width can be specified as a percentage of the width of the page (0% to 100%; my preferred approach) or as a fixed number of units (e.g. 400px, 3in, 10cm).
-
-I can't imagine a scenario where students should or would include videos within their blog, but Quarto provides [guidance on embedding videos](https://quarto.org/docs/authoring/videos.html), as well.
-
-::: callout-note
-The first figure of your blog will be used as the display image on our course's landing page!
-:::
-
-
-## Panel layouts for content
-
-Use the following format to have more control over the [panel layout](https://quarto.org/docs/authoring/figures.html#complex-layouts) of various components.
-
-The syntax "\[ \[1\], \[1,1\] \]" indicates that we have three pieces of content that we want to spread across two rows. The first piece of content will be in its own row, and then the next two components will be split across two columns of equal width in a second row.
-
-::: {layout="[ [1], [1,1] ]"}
-### Row 1 with only one output
-
-Some content
-
-### First column of row 2
-
-Some other content
-
-### Second column of row 2
-
-Some additional content.
-:::
-
-The values provided within each row specify the relative widths of the content within that row. For example "\[1,2,1\]" would create a row with 3 columns where the first and third columns are the same width and the middle column is twice as wide.
 
 ## Layouts for tables and visualizations produced by code chunks
 
@@ -186,22 +131,21 @@ The same syntax shown across the linked examples can be used to create subtables
 Two examples in @tbl-layout and @fig-layout below are borrowed and slightly modified from the linked sections.
 
 ```{r}
-#| label: tbl-layout
+#| label: map-prep
+#| out-width: "100%"
 #| tbl-cap: "Percent Changes in the United States Population for Depressive Episodes, Overall Reported Mental Illness, and Substance Use Disorders, Before, During, and After the COVID-19 Pandemic"
 #| tbl-subcap: 
 #|   - "First Three Graphs Illustrating Percent Changes"
 #|   - "Table Averages for Percentage Change Per Condition and State"
 
-
-
 sud_import <- readRDS(file = "data/sud.rds")
 dep_ep_import <- readRDS(file = "data/dep_ep.rds")
 m_illness_import <- readRDS(file = "data/m_illness.rds")
 
-lim <- bind_rows(sud_import, dep_ep_import, m_illness_import) %>%
-  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West")) %>%
-  pull(percent_change) %>%
-  abs() %>%
+lim <- bind_rows(sud_import, dep_ep_import, m_illness_import) |>
+  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West")) |>
+  pull(percent_change) |>
+  abs() |>
   max(na.rm = TRUE)
 
 shared_scale <- scale_fill_gradient2(low = "#0571b0", 
@@ -209,9 +153,12 @@ shared_scale <- scale_fill_gradient2(low = "#0571b0",
                                      high = "#ca0020",
                                      midpoint = 0, limits = c(-lim, lim),
                                      name = "% change")
+```
 
-
-dep_states <- dep_ep_import %>%
+```{r}
+#| label: dep-ep-maps
+#| out-width: "100%"
+dep_states <- dep_ep_import |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
 
 # Put periods in time order
@@ -221,11 +168,16 @@ dep_states$year_interval <- factor(dep_states$year_interval,
 # All six maps in one figure
 plot_usmap(data = dep_states, values = "percent_change", color = "white") +
   shared_scale +
-  facet_grid(age ~ year_interval) +
+  facet_grid(age ~ year_interval,
+             labeller = labeller(year_interval = as_labeller(str_to_title))) +
   labs(title = "Major Depressive Episode: Percent Change by State, Period, and Age Group")
 #depressive episode, percent change 
+```
 
-states_df <- m_illness_import %>%
+```{r}
+#| label: m-illness-maps
+#| out-width: "100%"
+states_df <- m_illness_import |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
 
 # Put periods in time order
@@ -235,11 +187,16 @@ states_df$year_interval <- factor(states_df$year_interval,
 # All six maps in one figure
 plot_usmap(data = states_df, values = "percent_change", color = "white") +
   shared_scale +
-  facet_grid(age ~ year_interval) +
+  facet_grid(age ~ year_interval,
+             labeller = labeller(year_interval = as_labeller(str_to_title))) +
   labs(title = "Overall Mental Illness: Percent Change by State, Period, and Age Group")
 #mental illness, percent change 
+```
 
-sud_states <- sud_import %>%
+```{r}
+#| label: sud-maps
+#| out-width: "100%"
+sud_states <- sud_import |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
 
 # Put periods in time order
@@ -249,7 +206,8 @@ sud_states$year_interval <- factor(sud_states$year_interval,
 # All six maps in one figure
 plot_usmap(data = sud_states, values = "percent_change", color = "white") +
   shared_scale +
-  facet_grid(age ~ year_interval) +
+  facet_grid(age ~ year_interval,
+             labeller = labeller(year_interval = as_labeller(str_to_title))) +
   labs(title = "Substance Use Disorder: Percent Change by State, Period, and Age Group")
 
 #SUD mapping 
@@ -268,24 +226,24 @@ all_data <- bind_rows(
   "Depressive Episode" = dep_ep_import,
   "SUD"                = sud_import,
   .id = "measure"
-) %>%
+) |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
 
 # Difference (18-25 minus 26+) per state and period, then the mean
-diff_table <- all_data %>%
-  select(measure, state, year_interval, age, percent_change) %>%
-  pivot_wider(names_from = age, values_from = percent_change) %>%
-  mutate(diff = `18-25` - `26+`) %>%
-  select(measure, state, year_interval, diff) %>%
-  pivot_wider(names_from = year_interval, values_from = diff) %>%
-  select(measure, state, precovid, covid, postcovid) %>%
-  mutate(mean_diff = rowMeans(across(c(precovid, covid, postcovid)), na.rm = TRUE)) %>%
+diff_table <- all_data |>
+  select(measure, state, year_interval, age, percent_change) |>
+  pivot_wider(names_from = age, values_from = percent_change) |>
+  mutate(diff = `18-25` - `26+`) |>
+  select(measure, state, year_interval, diff) |>
+  pivot_wider(names_from = year_interval, values_from = diff) |>
+  select(measure, state, precovid, covid, postcovid) |>
+  mutate(mean_diff = rowMeans(across(c(precovid, covid, postcovid)), na.rm = TRUE)) |>
   mutate(across(where(is.numeric), ~ round(.x, 2)))
 
 
-dep_table <- diff_table %>% filter(measure == "Depressive Episode") %>% select(-measure)
-mi_table  <- diff_table %>% filter(measure == "Mental Illness")     %>% select(-measure)
-sud_table <- diff_table %>% filter(measure == "SUD")                %>% select(-measure)
+dep_table <- diff_table |> filter(measure == "Depressive Episode") |> select(-measure)
+mi_table  <- diff_table |> filter(measure == "Mental Illness")     |> select(-measure)
+sud_table <- diff_table |> filter(measure == "SUD")                |> select(-measure)
 
 
 
@@ -318,3 +276,7 @@ knitr::kable(sud_table,
              caption = "Age-Group Difference in % Change (18–25 minus 26+)")
 ```
 :::
+
+## Limitations
+
+# Conclusion

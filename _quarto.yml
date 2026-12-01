@@ -5,17 +5,12 @@ project:
 # Can customize this section with options from the following page:
 # https://quarto.org/docs/websites/website-navigation.html
 website:
-  title: "Website title"
+  title: "JKL-MNOP"
   navbar:
     left:
       - href: index.qmd # Must be included as index.qmd
-        text: "Home"
-        icon: house # Get icon names: https://icons.getbootstrap.com/?q=home
-      # Add or remove additional pages below in desired order of appearance
-      - another-page.qmd
-      - href: yet-another-page.qmd
-        text: "Yet another page with a custom label and icon"
-        icon: arrow-through-heart-fill
+        text: "Our Project"
+        icon: virus # Get icon names: https://icons.getbootstrap.com/?q=home
         
 format:
   html:
@@ -37,7 +32,7 @@ format:
     highlight-style: arrow
     # See https://quarto.org/docs/output-formats/html-themes.html
     theme: 
-      light: minty
+      light: sandstone
       dark: superhero
     fontsize: 13pt
     # If you want to customize beyond a built-in theme, you can add content to
