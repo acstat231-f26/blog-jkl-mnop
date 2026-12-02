@@ -29,6 +29,8 @@ library(dplyr)
 library(leaflet)
 library(tigris)
 library(plotly)
+library(dplyr)
+library(broom)
 ```
 
 # Introduction
@@ -223,6 +225,48 @@ make_slider_map(dep_states, "Depressive Episodes", "18-25")
 make_slider_map(dep_states, "Depressive Episodes", "26+")
 make_slider_map(sud_states, "Substance Use Disorder", "18-25")
 make_slider_map(sud_states, "Substance Use Disorder", "26+")
+
+#slider maps
+
+all_states <- bind_rows(
+  "Mental Illness"     = m_illness_import,
+  "Depressive Episode" = dep_ep_import,
+  "SUD"                = sud_import,
+  .id = "measure"
+) %>%
+  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West")) %>%
+  mutate(year_interval = factor(year_interval, levels = c("precovid", "covid", "postcovid")),
+         period_num = as.numeric(year_interval))   # precovid = 1, covid = 2, postcovid = 3
+
+# One regression per condition
+mi_model  <- lm(percent_change ~ period_num * age, data = filter(all_states, measure == "Mental Illness"))
+dep_model <- lm(percent_change ~ period_num * age, data = filter(all_states, measure == "Depressive Episode"))
+sud_model <- lm(percent_change ~ period_num * age, data = filter(all_states, measure == "SUD"))
+
+summary(mi_model)
+summary(dep_model)
+summary(sud_model)
+
+ggplot(all_states, aes(x = period_num, y = percent_change, color = age)) +
+  geom_jitter(width = 0.1, alpha = 0.3) +
+  geom_smooth(method = "lm", formula = y ~ x, se = TRUE) +
+  facet_wrap(~ measure) +
+  scale_x_continuous(breaks = 1:3,
+                     labels = c("Pre", "COVID", "Post"),
+                     expand = expansion(add = 0.3)) +
+  labs(x = "Period", y = "% change", color = "Age group",
+       title = "Linear Trend in % Change Across Periods",
+       subtitle = "By Condition and Age Group") +
+  theme_minimal() +
+  theme(legend.position = "bottom",
+        panel.spacing = unit(1.5, "lines"))
+
+knitr::kable(broom::tidy(mi_model),  digits = 3, caption = "Mental Illness regression")
+knitr::kable(broom::tidy(dep_model), digits = 3, caption = "Depressive Episode regression")
+knitr::kable(broom::tidy(sud_model), digits = 3, caption = "SUD regression")
+
+
+#linear regression models
 ```
 
 ### Major Depressive Episode
