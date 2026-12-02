@@ -31,6 +31,8 @@ library(tigris)
 library(plotly)
 library(dplyr)
 library(broom)
+library(DT)
+library(usmap)
 ```
 
 # Introduction
@@ -102,10 +104,12 @@ dep_states$year_interval <- factor(dep_states$year_interval,
 # All six maps in one figure
 plot_usmap(data = dep_states, values = "percent_change", color = "white") +
   shared_scale +
-  facet_grid(age ~ year_interval,
-             labeller = labeller(year_interval = as_labeller(str_to_title))) +
-  labs(title = "Major Depressive Episode: Percent Change by State, Period, and Age Group")
-#depressive episode, percent change 
+  facet_grid(age ~ year_interval) +
+  labs(title = "Major Depressive Episode: Percent Change by State, Period, and Age Group") +
+  theme(legend.position = "bottom",
+        legend.key.width = unit(2, "cm"),
+        plot.margin = margin(10, 10, 10, 10))
+#depressive episode percent change
 ```
 
 ```{r}
@@ -119,11 +123,14 @@ states_df$year_interval <- factor(states_df$year_interval,
                                   levels = c("precovid", "covid", "postcovid"))
 
 # All six maps in one figure
+
 plot_usmap(data = states_df, values = "percent_change", color = "white") +
   shared_scale +
-  facet_grid(age ~ year_interval,
-             labeller = labeller(year_interval = as_labeller(str_to_title))) +
-  labs(title = "Overall Mental Illness: Percent Change by State, Period, and Age Group")
+  facet_grid(age ~ year_interval) +
+  labs(title = "Overall Mental Illness: Percent Change by State, Period, and Age Group") +
+  theme(legend.position = "bottom",
+        legend.key.width = unit(2, "cm"),
+        plot.margin = margin(10, 10, 10, 10))
 #mental illness, percent change 
 ```
 
@@ -140,9 +147,11 @@ sud_states$year_interval <- factor(sud_states$year_interval,
 # All six maps in one figure
 plot_usmap(data = sud_states, values = "percent_change", color = "white") +
   shared_scale +
-  facet_grid(age ~ year_interval,
-             labeller = labeller(year_interval = as_labeller(str_to_title))) +
-  labs(title = "Substance Use Disorder: Percent Change by State, Period, and Age Group")
+  facet_grid(age ~ year_interval) +
+  labs(title = "Substance Use Disorder: Percent Change by State, Period, and Age Group") +
+  theme(legend.position = "bottom",
+        legend.key.width = unit(2, "cm"),
+        plot.margin = margin(10, 10, 10, 10))
 
 #SUD mapping 
 ```
@@ -197,6 +206,24 @@ knitr::kable(mi_table,caption = "Mental Illness: Age-Group Difference in % Chang
 knitr::kable(sud_table, caption = "SUD: Age-Group Difference in % Change (18–25 minus 26+)")
 
 #might be able to search in html format for kable 
+
+datatable(mi_table,
+          caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)",
+          rownames = FALSE,
+          filter = "top",
+          options = list(pageLength = 10))
+
+datatable(dep_table,
+          caption = "Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)",
+          rownames = FALSE,
+          filter = "top",
+          options = list(pageLength = 10))
+
+datatable(sud_table,
+          caption = "SUD: Age-Group Difference in % Change (18–25 minus 26+)",
+          rownames = FALSE,
+          filter = "top",
+          options = list(pageLength = 10))
 #might not pop out on html as formal list, could be "searchable" 
 
 
