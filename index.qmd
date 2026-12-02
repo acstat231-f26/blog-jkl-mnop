@@ -26,6 +26,9 @@ library(sf)
 library(usmap)
 library(tidyr)
 library(dplyr)
+library(leaflet)
+library(tigris)
+library(plotly)
 ```
 
 # Introduction
@@ -193,6 +196,33 @@ knitr::kable(sud_table, caption = "SUD: Age-Group Difference in % Change (18–2
 
 #might be able to search in html format for kable 
 #might not pop out on html as formal list, could be "searchable" 
+
+
+add_abbr <- function(df) {
+  df %>% mutate(abbr = ifelse(state == "District of Columbia", "DC",
+                              state.abb[match(state, state.name)]))
+}
+
+make_slider_map <- function(df, title, age_group) {
+  add_abbr(df) %>%
+    filter(age == age_group) %>%
+    arrange(year_interval) %>%
+    plot_ly(type = "choropleth", locationmode = "USA-states",
+            locations = ~abbr, z = ~percent_change, text = ~state,
+            frame = ~year_interval,
+            zmin = -lim, zmax = lim,
+            colorscale = list(c(0, "blue"), c(0.5, "white"), c(1, "red")),
+            colorbar = list(title = "% change")) %>%
+    layout(title = paste0(title, " (Age ", age_group, ")"),
+           geo = list(scope = "usa"))
+}
+
+make_slider_map(states_df,  "Mental Illness", "18-25")
+make_slider_map(states_df,  "Mental Illness", "26+")
+make_slider_map(dep_states, "Depressive Episodes", "18-25")
+make_slider_map(dep_states, "Depressive Episodes", "26+")
+make_slider_map(sud_states, "Substance Use Disorder", "18-25")
+make_slider_map(sud_states, "Substance Use Disorder", "26+")
 ```
 
 ### Major Depressive Episode
@@ -227,3 +257,5 @@ Another limitation of our analysis is that we do not provide any insight into th
 
 
 # Conclusion
+
+
