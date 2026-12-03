@@ -84,100 +84,7 @@ lim <- bind_rows(sud_import, dep_ep_import, m_illness_import) |>
   abs() |>
   max(na.rm = TRUE)
 
-shared_scale <- scale_fill_gradient2(low = "#2c7bb6", 
-                                     mid = "#ffffbf", 
-                                     high = "#d7191c",
-                                     midpoint = 0, limits = c(-lim, lim),
-                                     name = "% change")
-```
 
-```{r}
-#| label: fig-dep-map
-#| out-width: "100%"
-dep_states <- dep_ep_import |>
-  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
-
-# Put periods in time order
-dep_states$year_interval <- factor(dep_states$year_interval,
-                                   levels = c("precovid", "covid", "postcovid"))
-
-# All six maps in one figure
-plot_usmap(data = dep_states, values = "percent_change", color = "white") +
-  shared_scale +
-  facet_grid(age ~ year_interval) +
-  labs(title = "Major Depressive Episode: Percent Change by State, Period, and Age Group") +
-  theme(legend.position = "bottom",
-        legend.key.width = unit(2, "cm"),
-        plot.margin = margin(10, 10, 10, 10))
-#depressive episode percent change
-
-
-```
-
-```{r}
-#| label: fig-m-illness-map
-#| out-width: "100%"
-states_df <- m_illness_import |>
-  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
-
-# Put periods in time order
-states_df$year_interval <- factor(states_df$year_interval,
-                                  levels = c("precovid", "covid", "postcovid"))
-
-# All six maps in one figure
-
-plot_usmap(data = states_df, values = "percent_change", color = "white") +
-  shared_scale +
-  facet_grid(age ~ year_interval) +
-  labs(title = "Overall Mental Illness: Percent Change by State, Period, and Age Group") +
-  theme(legend.position = "bottom",
-        legend.key.width = unit(2, "cm"),
-        plot.margin = margin(10, 10, 10, 10))
-#mental illness, percent change 
-
-
-```
-
-```{r}
-#| label: fig-sud-map
-#| out-width: "100%"
-sud_states <- sud_import |>
-  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
-
-# Put periods in time order
-sud_states$year_interval <- factor(sud_states$year_interval,
-                                   levels = c("precovid", "covid", "postcovid"))
-
-# All six maps in one figure
-plot_usmap(data = sud_states, values = "percent_change", color = "white") +
-  shared_scale +
-  facet_grid(age ~ year_interval) +
-  labs(title = "Substance Use Disorder: Percent Change by State, Period, and Age Group") +
-  theme(legend.position = "bottom",
-        legend.key.width = unit(2, "cm"),
-        plot.margin = margin(10, 10, 10, 10))
-
-#SUD mapping 
-
-```
-
-### Before COVID-19 (2015–16 to 2018–19)
-
-Estimated rates of major depressive episodes and mental illness rose across much of the country. Changes in substance use disorder were generally smaller, with increases in some areas and decreases in others.
-
-### During COVID-19 (2018–19 to 2021–22)
-
-The middle panels show higher estimates in 2021–22 than in 2018–19 across much of the country for all three measures. These differences leave open how much rates changed during the pandemic itself.
-
-### After COVID-19 (2021–22 to 2023–24)
-
-Estimated rates of major depressive episodes fell in many parts of the country, especially among younger adults. Mental illness and substance use disorder showed a mix of increases and decreases.
-
-## Age-Group Differences by State
-
-Compare the two age groups across state
-
-```{r, warning = FALSE}
 
 all_data <- bind_rows(
   "Mental Illness"     = m_illness_import,
@@ -204,33 +111,6 @@ mi_table  <- diff_table |> filter(measure == "Mental Illness")     |> select(-me
 sud_table <- diff_table |> filter(measure == "SUD")                |> select(-measure)
 
 
-
-knitr::kable(dep_table, caption = "Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)")
-knitr::kable(mi_table,caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)")
-knitr::kable(sud_table, caption = "SUD: Age-Group Difference in % Change (18–25 minus 26+)")
-
-#might be able to search in html format for kable 
-
-datatable(mi_table,
-          caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)",
-          rownames = FALSE,
-          filter = "top",
-          options = list(pageLength = 10))
-
-datatable(dep_table,
-          caption = "Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)",
-          rownames = FALSE,
-          filter = "top",
-          options = list(pageLength = 10))
-
-datatable(sud_table,
-          caption = "SUD: Age-Group Difference in % Change (18–25 minus 26+)",
-          rownames = FALSE,
-          filter = "top",
-          options = list(pageLength = 10))
-#might not pop out on html as formal list, could be "searchable" 
-
-
 add_abbr <- function(df) {
   df %>% mutate(abbr = ifelse(state == "District of Columbia", "DC",
                               state.abb[match(state, state.name)]))
@@ -249,15 +129,89 @@ make_slider_map <- function(df, title, age_group) {
     layout(title = paste0(title, " (Age ", age_group, ")"),
            geo = list(scope = "usa"))
 }
+```
+::: panel-tabset
+### Major Depressive Episode
+```{r}
+#| label: fig-dep-map
+#| out-width: "100%"
+dep_states <- dep_ep_import |>
+  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
+
+# Put periods in time order
+dep_states$year_interval <- factor(dep_states$year_interval,
+                                   levels = c("precovid", "covid", "postcovid"))
+
+make_slider_map(dep_states, "Depressive Episodes", "18-25")
+make_slider_map(dep_states, "Depressive Episodes", "26+")
+
+datatable(dep_table,
+          caption = "Depressive Episode: Age-Group Difference in % Change (18–25 minus 26+)",
+          rownames = FALSE,
+          filter = "top",
+          options = list(pageLength = 10))
+
+```
+### Overall Mental Illness
+```{r}
+#| label: fig-m-illness-map
+#| out-width: "100%"
+states_df <- m_illness_import |>
+  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
+
+# Put periods in time order
+states_df$year_interval <- factor(states_df$year_interval,
+                                  levels = c("precovid", "covid", "postcovid"))
 
 make_slider_map(states_df,  "Mental Illness", "18-25")
 make_slider_map(states_df,  "Mental Illness", "26+")
-make_slider_map(dep_states, "Depressive Episodes", "18-25")
-make_slider_map(dep_states, "Depressive Episodes", "26+")
+
+datatable(mi_table,
+          caption = "Mental Illness: Age-Group Difference in % Change (18–25 minus 26+)",
+          rownames = FALSE,
+          filter = "top",
+          options = list(pageLength = 10))
+```
+
+### Substance Use Disorder
+```{r}
+#| label: fig-sud-map
+#| out-width: "100%"
+sud_states <- sud_import |>
+  filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
+
+# Put periods in time order
+sud_states$year_interval <- factor(sud_states$year_interval,
+                                   levels = c("precovid", "covid", "postcovid"))
+
 make_slider_map(sud_states, "Substance Use Disorder", "18-25")
 make_slider_map(sud_states, "Substance Use Disorder", "26+")
 
-#slider maps
+datatable(sud_table,
+          caption = "SUD: Age-Group Difference in % Change (18–25 minus 26+)",
+          rownames = FALSE,
+          filter = "top",
+          options = list(pageLength = 10))
+```
+:::
+
+### Before COVID-19 (2015–16 to 2018–19)
+
+Estimated rates of major depressive episodes and mental illness rose across much of the country. Changes in substance use disorder were generally smaller, with increases in some areas and decreases in others.
+
+### During COVID-19 (2018–19 to 2021–22)
+
+The middle panels show higher estimates in 2021–22 than in 2018–19 across much of the country for all three measures. These differences leave open how much rates changed during the pandemic itself.
+
+### After COVID-19 (2021–22 to 2023–24)
+
+Estimated rates of major depressive episodes fell in many parts of the country, especially among younger adults. Mental illness and substance use disorder showed a mix of increases and decreases.
+
+## Age-Group Differences by State
+
+Compare the two age groups across state
+
+```{r, warning = FALSE}
 
 all_states <- bind_rows(
   "Mental Illness"     = m_illness_import,
@@ -274,9 +228,6 @@ mi_model  <- loess(percent_change ~ (period_num), data = filter(all_states, meas
 dep_model <- loess(percent_change ~ (period_num), data = filter(all_states, measure == "Depressive Episode"))
 sud_model <- loess(percent_change ~ (period_num), data = filter(all_states, measure == "SUD"))
 
-summary(mi_model)
-summary(dep_model)
-summary(sud_model)
 
 ggplot(all_states, aes(x = period_num, y = percent_change, color = age)) +
   geom_jitter(width = 0.1, alpha = 0.3) +
@@ -292,47 +243,24 @@ ggplot(all_states, aes(x = period_num, y = percent_change, color = age)) +
   theme(legend.position = "bottom",
         panel.spacing = unit(1.5, "lines"))
 
-knitr::kable(broom::augment(mi_model),  digits = 3, caption = "Mental Illness Regression")
-knitr::kable(broom::augment(dep_model), digits = 3, caption = "Depressive Episode Regression")
-knitr::kable(broom::augment(sud_model), digits = 3, caption = "SUD Regression")
-
-
 #loess curve models
 ```
 
 
-::: panel-tabset
-### Major Depressive Episode
-
-```{r}
-knitr::kable(dep_table, 
-             caption = "Age-Group Difference in % Change (18–25 minus 26+)")
-```
-
-### Overall Mental Illness
-
-```{r}
-knitr::kable(mi_table,
-             caption = "Age-Group Difference in % Change (18–25 minus 26+)")
-```
-
-### Substance Use Disorder
-
-```{r}
-knitr::kable(sud_table, 
-             caption = "Age-Group Difference in % Change (18–25 minus 26+)")
-```
-:::
-
-Overall, the 18-25 age group experienced greater changes in mental health measures than the 26+ group.
-
 ## Limitations
 
-Our data does not show within-state or within-age-group variability. For example, state numbers for measures of rates among those 18-25 may not change at all, even though rates are rising in some cities and falling in others. Furthermore, the 26 years old and older group is a very age-diverse group, so changes in one group may not be identified from the overall estimate for adults of age 26+.
+Our data do not show within-state or within-age-group variability. For example, state numbers for measures of rates among youth may not change at all, even though rates are rising in some cities and falling in others. Further, the adults 26+ group is very age-diverse, so changes in one group may not be identified in the overall estimate for adults aged 26+. Also, each of our estimates is based on the average of two years of survey data. This means that the numbers on the maps do not correspond to a specific point in time.
 
-Another limitation of our analysis is that we do not provide any insight into the robustness of the patterns we have described and we cannot come to any definite explanations as to why mental health changed the way it did. We did not test for statistical significance of change. Some of the apparent changes (especially where these are small) are likely to reflect the natural variability and fluctuations of the data. Additionally, other factors, such as the availability of mental health care or local economic conditions, have not been measured. Work at the county level, where data are available, could help to determine whether the state-level patterns identified in this analysis also obtain at the community level, and help to explain them.
+A further limitation of our analysis is that we do not provide any insight into the robustness of the patterns we have described. Nor do we provide any explanation of change. We do not, for example, test for the statistical significance of change. Some of the apparent changes (especially where these are small) are likely to reflect the uncertainty inherent in the estimates. Other factors, such as the availability of mental health care or local economic conditions, have not been measured. Work at the county level, where data are available, could help determine whether the state-level patterns identified in this analysis also hold at the community level and help explain them.
+
+
 
 
 # Conclusion
+Looking at the figures (geographic over time along with regression analysis) illustrates that mental health generally worsened during the COVID-19 pandemic. Although there were visible signs of worsening prior to the height of the pandemic, specifically for overall mental health and depressive episode reporting, we can see that the COVID-19 pandemic exacerbated these symptoms. Younger adults (18-25) experienced greater changes than adults aged 26+, which makes sense, since they are at a more pivotal time in their lives (e.g., finishing school, starting college, career exploration, etc.). It would make sense that these external factors pushed them even further during a crisis to develop either a substance use disorder or experience greater stressors that became the genesis of depressive episodes or overall negative mental health experiences. 
+
+There is no particular “hot spot” or geographic pattern that emerged after our analysis, with the United States remaining quite uniform in the changes (worsening conditions overall). However, future research could investigate whether the age group most affected (18-25) is experiencing other external factors (e.g., higher unemployment rates due to higher rates of depressive episodes). Furthermore, future research could examine other conditions around these worsening symptoms; for example, if populations felt helpless or hopeless due to high expenses and prices in their specific region, leading them to feel exacerbated symptoms of depression and an overall mental health crisis, which could lead to unemployment or other issues. 
+
+One factor that was quite interesting while examining the different figures is that Substance Use seemed to be more prevalent than the other factors we discussed. This could be one of the main coping mechanisms for the population, considering everyone was isolated, and typically, feelings of isolation, depression, and poor mental health have historically led people to turn to substances for coping.
 
 

@@ -1,0 +1,23 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "COVID-19 Pandemic: Impact on Mental Health Related Issues",
+    "section": "",
+    "text": "The COVID-19 pandemic disrupted daily life across the world, and one factor that changed as a result was mental health. Specifically, we wanted to understand these following questions:\n\nHow did mental health change during the COVID-19 pandemic in the U.S. states?\nWere there specific regions where mental health significantly improved or declined?\nHow do the changes compare for U.S. adults ages 18–25 to those of adults ages 26 and older?\n\nWe considered three different time periods for the same three mental health measures across two age groups of adults in all states. We calculated changes in major depressive episodes, any mental illness, and substance use disorder for our two age groups during each time period and mapped changes within those periods to identify patterns.\nMental health is often an overlooked part of public health. It can have serious implications on people’s quality of life, and we wanted to explore how things shifted before, during, and after the pandemic. We hoped that our results would give us more insight into specific ways mental health could be impacted by a pandemic and which states/regions are more vulnerable."
+  },
+  {
+    "objectID": "index.html#age-group-differences-by-state",
+    "href": "index.html#age-group-differences-by-state",
+    "title": "COVID-19 Pandemic: Impact on Mental Health Related Issues",
+    "section": "Age-Group Differences by State",
+    "text": "Age-Group Differences by State\nCompare the two age groups across state"
+  },
+  {
+    "objectID": "index.html#limitations",
+    "href": "index.html#limitations",
+    "title": "COVID-19 Pandemic: Impact on Mental Health Related Issues",
+    "section": "Limitations",
+    "text": "Limitations\nOur data do not show within-state or within-age-group variability. For example, state numbers for measures of rates among youth may not change at all, even though rates are rising in some cities and falling in others. Further, the adults 26+ group is very age-diverse, so changes in one group may not be identified in the overall estimate for adults aged 26+. Also, each of our estimates is based on the average of two years of survey data. This means that the numbers on the maps do not correspond to a specific point in time.\nA further limitation of our analysis is that we do not provide any insight into the robustness of the patterns we have described. Nor do we provide any explanation of change. We do not, for example, test for the statistical significance of change. Some of the apparent changes (especially where these are small) are likely to reflect the uncertainty inherent in the estimates. Other factors, such as the availability of mental health care or local economic conditions, have not been measured. Work at the county level, where data are available, could help determine whether the state-level patterns identified in this analysis also hold at the community level and help explain them."
+  }
+]
