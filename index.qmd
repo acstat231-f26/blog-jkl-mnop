@@ -55,11 +55,11 @@ Mental health is often an overlooked part of public health. It can have serious 
 
 We downloaded twelve publicly available CSV files from [SAMHSA](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/state-releases). The files are state-level estimates of mental health measures from the National Survey on Drug Use and Health (NSDUH) for the 50 U.S. states and District of Columbia. For each of the four survey periods (2015–16, 2018–19, 2021–22, and 2023–24), we selected the CSV files corresponding to major depressive episodes, any mental illness, and substance use disorder. 
 
-- **Major Depressive Episode** was defined as "a period of at least 2 weeks when a person experienced a depressed mood or loss of interest or pleasure in daily activities and had a majority of specified depression symptoms". 
+- **Major Depressive Episode** was defined as "a period of at least 2 weeks when a person experienced a depressed mood or loss of interest or pleasure in daily activities and had a majority of specified depression symptoms" (@SAMHSA_data_2015_2016). 
 
-- **Any Mental Illness** was defined as "having a diagnosable mental, behavioral, or emotional disorder, other than a developmental or substance use disorder". 
+- **Any Mental Illness** was defined as "having a diagnosable mental, behavioral, or emotional disorder, other than a developmental or substance use disorder" (@SAMHSA_data_2015_2016) .
 
-- **Substance Use Disorder** was defined as "meeting criteria for illicit drug or alcohol dependence or abuse" according to the DSM. 
+- **Substance Use Disorder** was defined as "meeting criteria for illicit drug or alcohol dependence or abuse" according to the DSM (@SAMHSA_data_2015_2016). 
 
 We first matched tables within a state, age group, and outcome. We then subtracted earlier-period data from later-period data for each state, age group, and outcome, and reported the resulting differences in percentage points. For example, an estimated rate of 8 percent for a given state, age group, and time period, increasing to 10 percent in a later time period, would result in our recording a 2-percentage-point increase for that state, age group, and outcome. We then created maps showing these differences for each of the three outcomes within each of the two periods of interest.
 
@@ -174,6 +174,7 @@ datatable(mi_table,
 ```{r}
 #| label: fig-sud-map
 #| out-width: "100%"
+
 sud_states <- sud_import |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
 
@@ -191,6 +192,9 @@ datatable(sud_table,
           options = list(pageLength = 10))
 ```
 :::
+
+@mdsr3, @Stanford_Engel_2019, and @usingDT are helpful resources in creating maps and tables.
+
 
 ```{r, warning = FALSE}
 #| fig-subcap: "*Maps and tables created by Kylie Park-Allas. Data: SAMHSA NSDUH state estimates.*"
@@ -219,12 +223,13 @@ ggplot(all_states, aes(x = period_num, y = percent_change, color = age)) +
                      labels = c("Pre", "COVID", "Post"),
                      expand = expansion(add = 0.3)) +
   labs(x = "Period", y = "% change", color = "Age group",
-       title = "Linear Trend in % Change Across Periods",
+       title = "LOESS Trend in % Change Across Periods",
        subtitle = "By Condition and Age Group") +
   theme_minimal() +
   theme(legend.position = "bottom",
         panel.spacing = unit(1.5, "lines"))
 ```
+*To view original data files: @SAMHSA_data_2015_2016, @SAMHSA_data_2018_2019, @SAMHSA_data_2021_2022, @SAMHSA_data_2023_2024*
 
 Before COVID-19, estimated rates of major depressive episodes and overall mental illness among adults increased in most states for the 18-25 year-old age group, whereas change among adults 26 and over was smaller for both measures. For substance use disorder, there were small changes in both directions for the two age groups. During COVID-19, increases in rates of major depressive episodes and overall mental illness among the 18-25 year-old age group were greater than before the pandemic. Among adults 26 and over, major depressive episodes changed little while overall mental illness increased in most states. Substance use disorder showed the largest and most widespread increases of the three measures, rising in nearly every state for both age groups.
 
@@ -246,10 +251,4 @@ Looking at the figures (geographic over time along with regression analysis) ill
 
 There is no particular “hot spot” or geographic pattern that emerged after our analysis, with the United States remaining quite uniform in the changes (worsening conditions overall). However, future research could investigate whether the age group most affected (18-25) is experiencing other external factors (e.g., higher unemployment rates due to higher rates of depressive episodes). Furthermore, future research could examine other conditions around these worsening symptoms; for example, if populations felt helpless or hopeless due to high expenses and prices in their specific region, leading them to feel exacerbated symptoms of depression and an overall mental health crisis, which could lead to unemployment or other issues. 
 
-One factor that was quite interesting while examining the different figures is that Substance Use seemed to be more prevalent than the other factors we discussed. This could be one of the main coping mechanisms for the population, considering everyone was isolated, and typically, feelings of isolation, depression, and poor mental health have historically led people to turn to substances for coping.
-
-
-# References
-
-::: {#refs}
-:::
+One factor that was quite interesting while examining the different figures is that Substance Use seemed to be more prevalent than the other factors we discussed. @aac2025coping discusses how this could be one of the main coping mechanisms for the population, considering everyone was isolated, and typically, feelings of isolation, depression, and poor mental health have historically led people to turn to substances for coping.
