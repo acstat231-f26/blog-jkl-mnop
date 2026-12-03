@@ -6,6 +6,7 @@ author:
 - "Kylie Park-Allas"
 - "Leyna Tran"
 abstract: "This project illustrates the differences in multiple mental health measure before, during, and after the COVID-19 Pandemic across the different U.S. states. We chose these symptoms to investigate the impact that the pandemic had on the American population."
+bibliography: bib/library.bib
 ---
 
 ```{r}
@@ -60,9 +61,9 @@ We downloaded twelve publicly available CSV files from [SAMHSA](https://www.samh
 
 - **Substance Use Disorder** was defined as "meeting criteria for illicit drug or alcohol dependence or abuse" according to the DSM. 
 
-We first matched tables within a state, age group, and outcome. We then subtracted the earlier time period data from the later time period data for each state, age group, and outcome, and reported the resulting differences in percentage points. 2015-16 to 2018-19 was defined as the "before COVID" time period. 2018-19 to 2021-22 was defined as the "during COVID" time period. 2021-22 to 2023-24 was defined as the "after COVID" time period. 
+We first matched tables within a state, age group, and outcome. We then subtracted earlier-period data from later-period data for each state, age group, and outcome, and reported the resulting differences in percentage points. For example, an estimated rate of 8 percent for a given state, age group, and time period, increasing to 10 percent in a later time period, would result in our recording a 2-percentage-point increase for that state, age group, and outcome. We then created maps showing these differences for each of the three outcomes within each of the two periods of interest.
 
-For example, an estimated rate of 8% for a given state, age group, and time period, increasing to 10% in a later time period, would signify an increase of 2% for that state, age group, and outcome. We then created maps showing how changes in mental health shifted over the different time periods.
+2015-16 to 2018-19 was defined as the "before COVID" time period. 2018-19 to 2021-22 was defined as the "during COVID" time period. 2021-22 to 2023-24 was defined as the "after COVID" time period. 
 
 # Results
 
@@ -70,9 +71,6 @@ For example, an estimated rate of 8% for a given state, age group, and time peri
 #| label: map-prep
 #| out-width: "100%"
 #| tbl-cap: "Percent Changes in the United States Population for Depressive Episodes, Overall Reported Mental Illness, and Substance Use Disorders, Before, During, and After the COVID-19 Pandemic"
-#| tbl-subcap: 
-#|   - "First Three Graphs Illustrating Percent Changes"
-#|   - "Table Averages for Percentage Change Per Condition and State"
 
 sud_import <- readRDS(file = "data/sud.rds")
 dep_ep_import <- readRDS(file = "data/dep_ep.rds")
@@ -83,7 +81,6 @@ lim <- bind_rows(sud_import, dep_ep_import, m_illness_import) |>
   pull(percent_change) |>
   abs() |>
   max(na.rm = TRUE)
-
 
 
 all_data <- bind_rows(
@@ -195,23 +192,8 @@ datatable(sud_table,
 ```
 :::
 
-### Before COVID-19 (2015–16 to 2018–19)
-
-Estimated rates of major depressive episodes and mental illness rose across much of the country. Changes in substance use disorder were generally smaller, with increases in some areas and decreases in others.
-
-### During COVID-19 (2018–19 to 2021–22)
-
-The middle panels show higher estimates in 2021–22 than in 2018–19 across much of the country for all three measures. These differences leave open how much rates changed during the pandemic itself.
-
-### After COVID-19 (2021–22 to 2023–24)
-
-Estimated rates of major depressive episodes fell in many parts of the country, especially among younger adults. Mental illness and substance use disorder showed a mix of increases and decreases.
-
-## Age-Group Differences by State
-
-Compare the two age groups across state
-
 ```{r, warning = FALSE}
+#| fig-subcap: "*Maps and tables created by Kylie Park-Allas. Data: SAMHSA NSDUH state estimates.*"
 
 all_states <- bind_rows(
   "Mental Illness"     = m_illness_import,
@@ -242,9 +224,14 @@ ggplot(all_states, aes(x = period_num, y = percent_change, color = age)) +
   theme_minimal() +
   theme(legend.position = "bottom",
         panel.spacing = unit(1.5, "lines"))
-
-#loess curve models
 ```
+
+Before COVID-19, estimated rates of major depressive episodes and overall mental illness among adults increased in most states for the 18-25 year-old age group, whereas change among adults 26 and over was smaller for both measures. For substance use disorder, there were small changes in both directions for the two age groups. During COVID-19, increases in rates of major depressive episodes and overall mental illness among the 18-25 year-old age group were greater than before the pandemic. Among adults 26 and over, major depressive episodes changed little while overall mental illness increased in most states. Substance use disorder showed the largest and most widespread increases of the three measures, rising in nearly every state for both age groups.
+
+After COVID-19, estimated rates of major depressive episodes and overall mental illness declined in many states among adults ages 18–25. Changes in both measures remained relatively small among adults ages 26 and older. Changes in substance use disorder were smaller than during COVID-19 and went in both directions for both age groups.
+
+Overall, the maps show no clear, consistent geographic pattern across the three measures.
+
 
 
 ## Limitations
@@ -252,8 +239,6 @@ ggplot(all_states, aes(x = period_num, y = percent_change, color = age)) +
 Our data do not show within-state or within-age-group variability. For example, state numbers for measures of rates among youth may not change at all, even though rates are rising in some cities and falling in others. Further, the adults 26+ group is very age-diverse, so changes in one group may not be identified in the overall estimate for adults aged 26+. Also, each of our estimates is based on the average of two years of survey data. This means that the numbers on the maps do not correspond to a specific point in time.
 
 A further limitation of our analysis is that we do not provide any insight into the robustness of the patterns we have described. Nor do we provide any explanation of change. We do not, for example, test for the statistical significance of change. Some of the apparent changes (especially where these are small) are likely to reflect the uncertainty inherent in the estimates. Other factors, such as the availability of mental health care or local economic conditions, have not been measured. Work at the county level, where data are available, could help determine whether the state-level patterns identified in this analysis also hold at the community level and help explain them.
-
-
 
 
 # Conclusion
@@ -264,3 +249,7 @@ There is no particular “hot spot” or geographic pattern that emerged after o
 One factor that was quite interesting while examining the different figures is that Substance Use seemed to be more prevalent than the other factors we discussed. This could be one of the main coping mechanisms for the population, considering everyone was isolated, and typically, feelings of isolation, depression, and poor mental health have historically led people to turn to substances for coping.
 
 
+# References
+
+::: {#refs}
+:::
