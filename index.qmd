@@ -172,7 +172,7 @@ Estimated rates of major depressive episodes fell in many parts of the country, 
 
 Compare the two age groups across state
 
-```{r}
+```{r, warning = FALSE}
 
 all_data <- bind_rows(
   "Mental Illness"     = m_illness_import,
@@ -239,7 +239,7 @@ make_slider_map <- function(df, title, age_group) {
             locations = ~abbr, z = ~percent_change, text = ~state,
             frame = ~year_interval,
             zmin = -lim, zmax = lim,
-            colorscale = list(c(0, "blue"), c(0.5, "white"), c(1, "red")),
+            colorscale = list(c(0, "#0571b0"), c(0.5, "white"), c(1, "#ca0020")),
             colorbar = list(title = "% change")) %>%
     layout(title = paste0(title, " (Age ", age_group, ")"),
            geo = list(scope = "usa"))
