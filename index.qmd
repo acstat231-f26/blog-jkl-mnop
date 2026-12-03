@@ -110,6 +110,8 @@ plot_usmap(data = dep_states, values = "percent_change", color = "white") +
         legend.key.width = unit(2, "cm"),
         plot.margin = margin(10, 10, 10, 10))
 #depressive episode percent change
+
+
 ```
 
 ```{r}
@@ -132,6 +134,8 @@ plot_usmap(data = states_df, values = "percent_change", color = "white") +
         legend.key.width = unit(2, "cm"),
         plot.margin = margin(10, 10, 10, 10))
 #mental illness, percent change 
+
+
 ```
 
 ```{r}
@@ -154,6 +158,8 @@ plot_usmap(data = sud_states, values = "percent_change", color = "white") +
         plot.margin = margin(10, 10, 10, 10))
 
 #SUD mapping 
+
+
 ```
 
 ### Before COVID-19 (2015–16 to 2018–19)
@@ -287,9 +293,9 @@ ggplot(all_states, aes(x = period_num, y = percent_change, color = age)) +
   theme(legend.position = "bottom",
         panel.spacing = unit(1.5, "lines"))
 
-knitr::kable(broom::augment(mi_model),  digits = 3, caption = "Mental Illness regression")
-knitr::kable(broom::augment(dep_model), digits = 3, caption = "Depressive Episode regression")
-knitr::kable(broom::augment(sud_model), digits = 3, caption = "SUD regression")
+knitr::kable(broom::augment(mi_model),  digits = 3, caption = "Mental Illness Regression")
+knitr::kable(broom::augment(dep_model), digits = 3, caption = "Depressive Episode Regression")
+knitr::kable(broom::augment(sud_model), digits = 3, caption = "SUD Regression")
 
 
 #loess curve models
