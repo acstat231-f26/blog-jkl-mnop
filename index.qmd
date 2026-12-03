@@ -92,7 +92,7 @@ shared_scale <- scale_fill_gradient2(low = "#2c7bb6",
 ```
 
 ```{r}
-#| label: dep-ep-maps
+#| label: fig-dep-map
 #| out-width: "100%"
 dep_states <- dep_ep_import |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
@@ -115,7 +115,7 @@ plot_usmap(data = dep_states, values = "percent_change", color = "white") +
 ```
 
 ```{r}
-#| label: m-illness-maps
+#| label: fig-m-illness-map
 #| out-width: "100%"
 states_df <- m_illness_import |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
@@ -139,7 +139,7 @@ plot_usmap(data = states_df, values = "percent_change", color = "white") +
 ```
 
 ```{r}
-#| label: sud-maps
+#| label: fig-sud-map
 #| out-width: "100%"
 sud_states <- sud_import |>
   filter(!state %in% c("Total U.S.", "Northeast", "Midwest", "South", "West"))
